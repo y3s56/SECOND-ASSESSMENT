@@ -96,3 +96,16 @@ if __name__ == "__main__":
     root = tk.Tk()
     game = FruitGameGUI(root)
     root.mainloop()
+
+    from PIL import Image, ImageTk
+import os
+
+def load_images(self):
+    self.images = {}
+    for fruit in self.fruits:
+        path = os.path.join("images", f"{fruit}.png")
+        if os.path.exists(path):
+            img = Image.open(path).resize((70, 70))
+            self.images[fruit] = ImageTk.PhotoImage(img)
+        else:
+            print(f"⚠️ Missing image: {path}")
