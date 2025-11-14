@@ -1,5 +1,5 @@
 import random
-
+# i use gen ai to generate the code lines in this game
 def fruit_game():
     fruits = ["apple", "banana", "cherry", "mango", "orange", "pear", "grape", "kiwi"]
     score = 0
@@ -100,6 +100,7 @@ if __name__ == "__main__":
     from PIL import Image, ImageTk
 import os
 
+# to load images
 def load_images(self):
     self.images = {}
     for fruit in self.fruits:
@@ -109,3 +110,13 @@ def load_images(self):
             self.images[fruit] = ImageTk.PhotoImage(img)
         else:
             print(f"⚠️ Missing image: {path}")
+            self.load_images()
+            for fruit in self.fruits:img = self.images.get(fruit)
+    if img:
+        btn = tk.Button(self.button_frame, image=img, text=fruit.title(),
+                        compound="top", font=("Arial", 10, "bold"),
+                        bg="#3b0717", activebackground="#11e86e",
+                        command=lambda f=fruit: self.check_guess(f))
+        btn.pack(pady=3)
+
+        
